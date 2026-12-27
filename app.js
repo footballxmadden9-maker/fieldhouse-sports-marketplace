@@ -426,8 +426,11 @@
   }
 
   async function tryConnectBackendSSE() {
-    // Only try HTTP API if served over http/https (not file:// or srcdoc)
-    if (!window.location.protocol.startsWith('http')) {
+    // Skip API probe on static hosts (file://, srcdoc, or GitHub Pages)
+    if (
+      !window.location.protocol.startsWith('http') ||
+      window.location.hostname.endsWith('.github.io')
+    ) {
       startLocalEngine();
       return;
     }
