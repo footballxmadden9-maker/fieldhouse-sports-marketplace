@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fieldhouse — Live Sports Gear &amp; Athletic Apparel Marketplace</title>
+  <meta name="description" content="Buy and sell verified sports equipment, footwear, and athletic apparel with realistic market pricing that updates in real time." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23184E3A'/%3E%3Cpath d='M8 22V10l8 4 8-4v12M8 16h16' fill='none' stroke='%23FFFFFF' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Persistent Live Real-Time Market Ticker -->
+  <div class="ticker-bar" role="region" aria-label="Live sports market ticker">
+    <div class="container ticker-inner">
+      <div class="ticker-status" id="ticker-status">
+        <span class="live-dot" id="live-dot" aria-hidden="true"></span>
+        <span id="live-status-text">Live Prices</span>
+      </div>
+      <div class="ticker-track-wrap">
+        <div class="ticker-items" id="ticker-items"></div>
+      </div>
+      <div class="ticker-controls">
+        <span class="ticker-age" id="ticker-age">Updated just now</span>
+        <button type="button" class="ticker-btn" id="btn-toggle-live" aria-pressed="true">Pause</button>
+        <button type="button" class="ticker-btn" id="btn-refresh-market" title="Run an immediate market price update">Tick</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Consistent Sticky Navigation Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#marketplace" class="brand" aria-label="Fieldhouse home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 18V6l8 4 8-4v12" />
+            <path d="M4 12h16" />
+          </svg>
+        </span>
+        <span class="brand-name">Fieldhouse</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="#marketplace" class="nav-link" data-nav="marketplace">Marketplace</a>
+        <a href="#apparel" class="nav-link" data-nav="apparel">Apparel</a>
+        <a href="#equipment" class="nav-link" data-nav="equipment">Equipment</a>
+        <a href="#market" class="nav-link" data-nav="market">Live Market</a>
+        <a href="#my-listings" class="nav-link" data-nav="my-listings">My Listings</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#saved" class="icon-btn" id="nav-saved-btn" aria-label="Saved items">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+          </svg>
+          <span class="count-badge muted" id="saved-count">0</span>
+        </a>
+
+        <button type="button" class="icon-btn" id="open-bag-btn" aria-label="Open shopping bag">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+            <path d="M3 6h18" />
+            <path d="M16 10a4 4 0 0 1-8 0" />
+          </svg>
+          <span class="label-hide-xs">Bag</span>
+          <span class="count-badge" id="bag-count">0</span>
+        </button>
+
+        <a href="#sell" class="btn btn-primary btn-sm" id="header-sell-btn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 5v14M5 12h14" />
+          </svg>
+          <span class="label-hide-xs">List Item</span>
+        </a>
+
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer" aria-label="Mobile navigation">
+      <a href="#marketplace" class="nav-link" data-nav="marketplace">Marketplace</a>
+      <a href="#apparel" class="nav-link" data-nav="apparel">Apparel &amp; Clothing</a>
+      <a href="#equipment" class="nav-link" data-nav="equipment">Equipment &amp; Gear</a>
+      <a href="#market" class="nav-link" data-nav="market">Live Market Watch</a>
+      <a href="#my-listings" class="nav-link" data-nav="my-listings">My Listings</a>
+      <a href="#sell" class="nav-link" data-nav="sell">List a Sports Item</a>
+    </div>
+  </header>
+
+  <!-- Main Dynamic Route View -->
+  <main id="app-main" tabindex="-1"></main>
+
+  <!-- Consistent Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="#marketplace" class="brand" style="margin-bottom: 12px;">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 18V6l8 4 8-4v12" />
+                <path d="M4 12h16" />
+              </svg>
+            </span>
+            <span class="brand-name">Fieldhouse</span>
+          </a>
+          <p style="font-size: 13.5px; color: var(--ink-secondary); max-width: 34ch; line-height: 1.6;">
+            A curated marketplace strictly for sports equipment, athletic footwear, and technical apparel—priced realistically with live market updates.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Browse</h3>
+          <ul class="footer-links">
+            <li><a href="#marketplace">All Sports Gear</a></li>
+            <li><a href="#apparel">Apparel &amp; Clothing</a></li>
+            <li><a href="#equipment">Equipment &amp; Hardware</a></li>
+            <li><a href="#market">Live Market Watch</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Selling</h3>
+          <ul class="footer-links">
+            <li><a href="#sell">List a Sports Item</a></li>
+            <li><a href="#my-listings">Manage My Listings</a></li>
+            <li><a href="#saved">Saved Gear</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Pricing Integrity</h3>
+          <ul class="footer-links">
+            <li><span id="footer-feed-mode">Real-time simulated market feed</span></li>
+            <li><span>Sport-verified listings only</span></li>
+            <li><span>Condition-indexed MSRP bands</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Fieldhouse Athletic Exchange. All prices in USD.</span>
+        <span>Consistent editorial design &middot; Live pricing every 2.5s</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Slide-Over Shopping Bag Drawer -->
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  <aside class="bag-drawer" id="bag-drawer" aria-label="Shopping bag" aria-hidden="true">
+    <div class="drawer-header">
+      <h2>Your Bag <span class="mono" style="font-size: 14px; color: var(--ink-muted); font-weight: 500;" id="bag-header-count">(0)</span></h2>
+      <button type="button" class="icon-btn" id="close-bag-btn" aria-label="Close shopping bag" style="padding: 0; width: 34px; height: 34px;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+    </div>
+    <div class="drawer-body" id="bag-body"></div>
+    <div class="drawer-footer" id="bag-footer"></div>
+  </aside>
+
+  <!-- Toast Notification Region -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <script src="catalog.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
